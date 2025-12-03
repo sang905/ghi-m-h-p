@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <title>VIET HAN - Ghi âm &amp; Tóm tắt cuộc họp</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="style.css" />
+  <!-- Thư viện chụp màn hình div thành ảnh -->
+  <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+  <script defer src="script.js"></script>
+</head>
+<body>
+  <div class="app">
+    <header class="app-header">
+      <div class="brand">
+        <!-- Logo thương hiệu VIET HAN -->
+        <img src="viet-han-logo.png" alt="VIET HAN" class="brand-logo" />
+        <div class="brand-text">
+          <h1>VIET HAN Meeting Note</h1>
+          <p>AN TÂM · AN TOÀN · AN PHÁT</p>
+        </div>
+      </div>
+    </header>
+
+    <main class="app-body">
+      <!-- Bảng điều khiển và thông tin cuộc họp -->
+      <section class="panel panel-controls">
+        <h2>Thông tin cuộc họp</h2>
+
+        <label class="field">
+          <span>Tiêu đề cuộc họp</span>
+          <input type="text" id="meetingTitle"
+                 placeholder="VD: Họp kế hoạch sản xuất tuần 48" />
+        </label>
+
+        <div class="field">
+          <span>Người tham gia</span>
+          <div class="participants-input">
+            <input type="text" id="participantName"
+                   placeholder="Nhập tên và nhấn +" />
+            <button id="addParticipantBtn" type="button" class="btn pill-add">+</button>
+          </div>
+          <div id="participantsList" class="pill-list">
+            <!-- Danh sách người tham gia sẽ được sinh tự động -->
+          </div>
+        </div>
+
+        <div class="field">
+          <span>Người đang nói</span>
+          <select id="currentSpeakerSelect">
+            <option value="">-- Chọn người đang nói --</option>
+          </select>
+          <p class="hint">
+            Khi cuộc họp diễn ra, bạn chỉ cần thỉnh thoảng đổi “người đang nói” cho đúng. Hệ thống sẽ tự tính thời gian phát biểu của từng người.
+          </p>
+        </div>
+
+        <div class="controls">
+          <button id="startBtn" type="button" class="btn primary">Bắt đầu ghi âm</button>
+          <button id="stopBtn" type="button" class="btn danger" disabled>Kết thúc</button>
+        </div>
+
+        <p id="recordStatus" class="status status-idle">Chưa ghi âm</p>
+        <p id="speechSupport" class="hint"></p>
+
+        <h3>Thời gian nói của từng người</h3>
+        <ul id="speakerStats" class="speaker-stats">
+          <!-- Thống kê thời gian nói được cập nhật tự động -->
+        </ul>
+
+        <div class="top-speaker">
+          <strong>Người nói nhiều nhất:</strong>
+          <span id="topSpeaker">Chưa có dữ liệu</span>
+        </div>
+      </section>
+
+      <!-- Khu vực ghi chép nội dung cuộc họp -->
+      <section class="panel panel-transcript">
+        <h2>Nội dung cuộc họp</h2>
+        <div id="transcript" class="transcript" contenteditable="true"
+             placeholder="Khi ghi âm &amp; trình duyệt hỗ trợ, nội dung nhận dạng sẽ hiện ở đây. Bạn có thể gõ thêm / sửa trực tiếp.">
+        </div>
+      </section>
+
+      <!-- Khu vực tạo tóm tắt và xuất ảnh -->
+      <section class="panel panel-summary">
+        <h2>Tóm tắt cuộc họp</h2>
+
+        <button id="generateSummaryBtn" type="button" class="btn secondary">
+          Tạo tóm tắt từ nội dung
+        </button>
+
+        <!-- Thẻ này sẽ được chụp thành ảnh -->
+        <div id="summaryCard" class="summary-card">
+          <h3 id="summaryTitle">Tóm tắt cuộc họp</h3>
+          <div id="summaryContent" class="summary-content" contenteditable="true">
+            <!-- Nội dung tóm tắt sẽ được điền vào đây -->
+          </div>
+        </div>
+
+        <button id="exportImageBtn" type="button" class="btn primary btn-full">
+          Xuất ảnh bản tóm tắt (PNG)
+        </button>
+
+        <p class="hint">
+          Bạn có thể chỉnh sửa lại nội dung tóm tắt cho chuẩn rồi hãy bấm xuất ảnh.
+        </p>
+      </section>
+    </main>
+
+    <footer class="app-footer">
+      <p>VIET HAN · Trợ lý ghi âm &amp; tóm tắt cuộc họp · chạy trực tiếp trên trình duyệt.</p>
+    </footer>
+  </div>
+</body>
+</html>

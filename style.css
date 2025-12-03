@@ -1,0 +1,387 @@
+/*
+ * Giao diện mobile-first cho ứng dụng ghi âm & tóm tắt cuộc họp VIET HAN
+ * Tông màu cam chủ đạo, phù hợp với logo thương hiệu.
+ * Thiết kế ưu tiên sử dụng trên điện thoại nhưng vẫn hiển thị đẹp trên máy tính.
+ */
+
+/* RESET & BASE STYLES */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --orange: #f97316;
+  --orange-deep: #ea580c;
+  --orange-soft: #fff3e5;
+  --bg: #fff7f0;
+  --text: #1f2937;
+  --text-soft: #6b7280;
+  --border: #e5e7eb;
+  --radius-lg: 18px;
+  --shadow-soft: 0 10px 30px rgba(15, 23, 42, 0.16);
+  --font-body: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  background: var(--bg);
+  font-family: var(--font-body);
+  color: var(--text);
+  display: flex;
+  justify-content: center;
+  padding: 10px;
+}
+
+/* APP WRAPPER */
+.app {
+  width: 100%;
+  max-width: 520px;
+  background: #ffffff;
+  border-radius: 24px;
+  box-shadow: var(--shadow-soft);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid #fed7aa;
+}
+
+/* HEADER */
+.app-header {
+  background: linear-gradient(135deg, var(--orange), var(--orange-deep));
+  padding: 12px 14px;
+  color: #fff;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.brand-logo {
+  width: 52px;
+  height: 52px;
+  object-fit: contain;
+  background: #fff;
+  border-radius: 14px;
+  padding: 6px;
+}
+
+.brand-text h1 {
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+.brand-text p {
+  font-size: 0.78rem;
+  opacity: 0.9;
+  margin-top: 2px;
+}
+
+/* BODY Layout */
+.app-body {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 10px;
+}
+
+/* Panel Base */
+.panel {
+  background: #ffffff;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border);
+  padding: 10px 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.panel h2 {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #111827;
+}
+
+/* Field & Input */
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-top: 6px;
+}
+
+.field span {
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-soft);
+}
+
+input,
+select {
+  background: #fff;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  padding: 8px 10px;
+  font-size: 0.9rem;
+  outline: none;
+}
+
+input:focus,
+select:focus {
+  border-color: var(--orange);
+  box-shadow: 0 0 0 1px rgba(249, 115, 22, 0.35);
+}
+
+/* Participants Section */
+.participants-input {
+  display: flex;
+  gap: 6px;
+  margin-top: 2px;
+}
+
+.pill-add {
+  padding-inline: 10px;
+}
+
+.pill-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 6px;
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 8px;
+  background: var(--orange-soft);
+  color: var(--orange-deep);
+  border-radius: 999px;
+  font-size: 0.8rem;
+}
+
+.pill button {
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  font-size: 0.8rem;
+  color: var(--text-soft);
+}
+
+/* Buttons */
+.btn {
+  border: none;
+  border-radius: 999px;
+  padding: 9px 14px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  transition: transform 0.08s ease, box-shadow 0.08s ease, background 0.15s ease;
+  white-space: nowrap;
+}
+
+.btn-full {
+  width: 100%;
+}
+
+.btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+.btn.primary {
+  background: linear-gradient(135deg, var(--orange), var(--orange-deep));
+  color: #ffffff;
+  box-shadow: 0 8px 20px rgba(248, 113, 22, 0.35);
+}
+
+.btn.secondary {
+  background: #fff7ed;
+  color: var(--orange-deep);
+  border: 1px solid #fed7aa;
+}
+
+.btn.danger {
+  background: linear-gradient(135deg, #f97373, #ef4444);
+  color: #ffffff;
+  box-shadow: 0 8px 20px rgba(239, 68, 68, 0.32);
+}
+
+.btn:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 12px 24px rgba(15, 23, 42, 0.12);
+}
+
+.btn:active:not(:disabled) {
+  transform: translateY(0);
+  box-shadow: 0 6px 16px rgba(15, 23, 42, 0.16);
+}
+
+/* Controls layout for buttons grouping */
+.controls {
+  display: flex;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+/* Status and hints */
+.status {
+  font-size: 0.8rem;
+  margin-top: 4px;
+}
+
+.status-idle {
+  color: var(--text-soft);
+}
+
+.status-recording {
+  color: #b91c1c;
+}
+
+.status-saving {
+  color: var(--orange-deep);
+}
+
+.hint {
+  font-size: 0.75rem;
+  color: var(--text-soft);
+  margin-top: 2px;
+}
+
+/* Speaker Stats */
+.speaker-stats {
+  list-style: none;
+  margin-top: 4px;
+  max-height: 160px;
+  overflow-y: auto;
+  padding-right: 2px;
+}
+
+.speaker-stats li {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.82rem;
+  padding: 4px 6px;
+  border-radius: 10px;
+  background: #fff7ed;
+  border: 1px solid #fed7aa;
+  margin-bottom: 4px;
+}
+
+.top-speaker {
+  margin-top: 4px;
+  padding: 6px 8px;
+  border-radius: 12px;
+  background: #fffbeb;
+  border: 1px dashed var(--orange);
+  font-size: 0.8rem;
+}
+
+/* Transcript */
+.panel-transcript h2 {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.transcript {
+  min-height: 180px;
+  max-height: 260px;
+  padding: 8px 9px;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  background: #f9fafb;
+  font-size: 0.9rem;
+  line-height: 1.4;
+  overflow-y: auto;
+}
+
+.transcript:empty::before {
+  content: attr(placeholder);
+  color: var(--text-soft);
+  font-style: italic;
+}
+
+/* Summary card */
+.summary-card {
+  margin-top: 8px;
+  padding: 10px;
+  border-radius: 16px;
+  border: 2px solid var(--orange);
+  background: #fffdf8;
+  box-shadow: 0 6px 14px rgba(251, 146, 60, 0.25);
+}
+
+.summary-card h3 {
+  font-size: 0.92rem;
+  text-align: center;
+  color: var(--orange-deep);
+  margin-bottom: 6px;
+}
+
+.summary-content {
+  min-height: 160px;
+  font-size: 0.86rem;
+  line-height: 1.45;
+  white-space: pre-wrap;
+}
+
+.summary-content:empty::before {
+  content: "Bấm \"Tạo tóm tắt\" hoặc tự nhập nội dung tại đây...";
+  color: var(--text-soft);
+  font-style: italic;
+}
+
+/* Footer */
+.app-footer {
+  padding: 8px 12px 10px;
+  border-top: 1px solid #fee2c5;
+  background: #fffbeb;
+  font-size: 0.75rem;
+  color: #92400e;
+  text-align: center;
+}
+
+/* Responsive (two column layout on desktop) */
+@media (min-width: 768px) {
+  .app {
+    max-width: 960px;
+  }
+  .app-body {
+    display: grid;
+    grid-template-columns: minmax(260px, 0.9fr) minmax(260px, 1.1fr);
+    grid-template-rows: auto auto;
+    grid-template-areas:
+      "controls transcript"
+      "summary summary";
+    gap: 12px;
+  }
+  .panel-controls {
+    grid-area: controls;
+  }
+  .panel-transcript {
+    grid-area: transcript;
+  }
+  .panel-summary {
+    grid-area: summary;
+  }
+}
